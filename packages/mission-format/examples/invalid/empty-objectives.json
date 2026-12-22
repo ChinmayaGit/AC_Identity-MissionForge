@@ -1,0 +1,89 @@
+{
+  "formatVersion": "0.1.0",
+  "id": "rooftop-chase",
+  "title": "Rooftop Chase",
+  "description": "Reach the bell tower, tail the courier across the rooftops, then take him down unseen.",
+  "game": {
+    "adapterId": "example-adapter",
+    "adapterVersion": "0.1.0"
+  },
+  "entities": [
+    {
+      "id": "player",
+      "kind": "player",
+      "assetId": "example:assassin",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "courier",
+      "kind": "npc",
+      "assetId": "example:courier",
+      "name": "Courier",
+      "transform": {
+        "position": [
+          40,
+          12,
+          -8
+        ],
+        "rotation": [
+          0,
+          0.7071,
+          0,
+          0.7071
+        ]
+      },
+      "behaviour": {
+        "type": "walk-route",
+        "params": {
+          "route": [
+            [
+              40,
+              12,
+              -8
+            ],
+            [
+              80,
+              12,
+              -8
+            ],
+            [
+              80,
+              14,
+              30
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "bell-tower",
+      "kind": "marker",
+      "assetId": "example:waypoint",
+      "transform": {
+        "position": [
+          35,
+          20,
+          -10
+        ]
+      }
+    }
+  ],
+  "objectives": [],
+  "failConditions": [
+    {
+      "type": "detected",
+      "params": {
+        "by": "courier"
+      }
+    },
+    {
+      "type": "player-dies"
+    }
+  ]
+}

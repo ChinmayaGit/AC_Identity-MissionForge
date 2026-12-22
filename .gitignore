@@ -1,0 +1,14 @@
+node_modules/
+target/
+dist/
+.env
+.env.*
+.DS_Store
+apps/desktop/src-tauri/gen/
+test-results/
+playwright-report/
+
+tools/ac-world/.venv/
+*.glb
+__pycache__/
+.claude/settings.local.json

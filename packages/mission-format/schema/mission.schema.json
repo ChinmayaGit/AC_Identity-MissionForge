@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "missionforge:mission/0.1.0",
+  "title": "MissionForge mission",
+  "type": "object",
+  "required": ["formatVersion", "id", "title", "game", "entities", "objectives"],
+  "additionalProperties": false,
+  "properties": {
+    "formatVersion": { "const": "0.1.0" },
+    "id": { "$ref": "#/definitions/id" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "description": { "type": "string", "maxLength": 2000 },
+    "game": {
+      "type": "object",
+      "required": ["adapterId"],
+      "additionalProperties": false,
+      "properties": {
+        "adapterId": { "$ref": "#/definitions/id" },
+        "adapterVersion": { "type": "string", "maxLength": 32 },
+        "options": { "$ref": "#/definitions/params" }
+      }
+    },
+    "entities": { "type": "array", "items": { "$ref": "#/definitions/entity" } },
+    "objectives": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/objective" } },
+    "failConditions": { "type": "array", "items": { "$ref": "#/definitions/condition" } }
+  },
+  "definitions": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{0,63}$" },
+    "vec3": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+    "quat": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+    "params": { "type": "object" },
+    "transform": {
+      "type": "object",
+      "required": ["position"],
+      "additionalProperties": false,
+      "properties": {
+        "position": { "$ref": "#/definitions/vec3" },
+        "rotation": { "$ref": "#/definitions/quat" },
+        "scale": { "$ref": "#/definitions/vec3" }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "required": ["id", "kind", "assetId", "transform"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "kind": { "enum": ["player", "npc", "prop", "marker", "zone"] },
+        "assetId": { "$ref": "#/definitions/id" },
+        "name": { "type": "string", "maxLength": 120 },
+        "transform": { "$ref": "#/definitions/transform" },
+        "behaviour": {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": ["idle", "patrol", "walk-route", "follow", "flee", "investigate", "search", "guard", "escort", "chase", "attack", "defend"]
+            },
+            "params": { "$ref": "#/definitions/params" }
+          }
+        }
+      }
+    },
+    "objective": {
+      "type": "object",
+      "required": ["id", "type", "title"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "type": {
+          "enum": ["reach-location", "find-object", "collect-item", "interact", "follow-npc", "eliminate-target", "escort-npc", "survive", "search-area", "escape"]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "params": { "$ref": "#/definitions/params" },
+        "dependsOn": { "type": "array", "items": { "$ref": "#/definitions/id" }, "uniqueItems": true },
+        "optional": { "type": "boolean" }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["player-dies", "target-dies", "detected", "timer-expires", "leave-area"] },
+        "params": { "$ref": "#/definitions/params" }
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "@missionforge/adapter-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@missionforge/mission-format": "0.1.0" },
+  "scripts": { "typecheck": "tsc --noEmit -p ." }
+}
