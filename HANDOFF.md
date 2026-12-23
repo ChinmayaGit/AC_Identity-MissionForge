@@ -2,9 +2,10 @@
 
 **Phase:** 1 (App shell). All tasks IMPLEMENTED; Gate 1 validation (MF-106) is running or next.
 Gate 0: PASS pending CI. Remote added: github.com/ChinmayaGit/AC_Identity-MissionForge, `main` pushed (2026-12-23).
-CI results not checked yet (`gh` is not logged in on this machine).
-**Last check:** `npm run check` PASS on macOS, 2026-12-22. Release build OK, 2026-12-23.
-**Blockers (human):** check the first CI run on GitHub; review contracts and DECISIONS Q-1.
+First CI run (Linux): all checks passed except clippy, which failed on an unused `app` in `lib.rs` setup (it's only used by
+the macOS menu). Fixed in 8580d27; the CI rerun isn't checked yet (`gh` is not logged in on this machine).
+**Last check:** `npm run check` PASS on macOS, 2026-12-22; clippy PASS on macOS, 2026-12-23. Release build OK, 2026-12-23.
+**Blockers (human):** confirm the CI run for 8580d27 is green; review contracts and DECISIONS Q-1.
 
 ## Run the app
 `cd apps/desktop && npm run tauri dev`. Release: `npm run tauri build -- --bundles app` →
@@ -28,5 +29,5 @@ the viewport warns about anyone floating, under the ground or inside a wall, wit
 
 ## Next three actions
 1. Finish MF-106 (Gate 1 validation); fix anything it finds.
-2. Human: open the GitHub Actions tab and check the CI run (Linux/Windows); fix anything that fails.
+2. Human: check the CI run for 8580d27 in GitHub Actions; paste the log of anything that fails.
 3. Phase 2 (3D world editor) starts after the human says go: architect defines the world-viewport interface first.

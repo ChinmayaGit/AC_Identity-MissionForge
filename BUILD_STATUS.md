@@ -13,3 +13,5 @@
 | 2026-12-22 | uncommitted | PASS (typecheck, 30 vitest, 15 Playwright, 18 cargo tests, clippy), macOS | ground settling (±1.5 m) + height warnings, Fix heights |
 | 2026-12-22 | uncommitted | PASS (typecheck, 31 vitest, 16 Playwright, 18 cargo tests, clippy), macOS | restricted zones + path sticks (followers), export + compiler; not yet run in game |
 | 2026-12-23 | ba1417f | not run | old debug build deleted; clean release build OK (`tauri build --bundles app`, 2m53s), app launches; README install steps; pushed, CI not checked |
+| 2026-12-23 | c0ab223 | CI (Linux): FAIL clippy only (typecheck, 32 vitest, 17 Playwright, 18 cargo tests PASS) | first CI run; README screenshots; clippy failed on unused `app` outside macOS |
+| 2026-12-23 | 8580d27 | clippy PASS on macOS; CI not checked | fix for the non-macOS unused-variable error |
