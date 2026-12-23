@@ -27,6 +27,28 @@ cd ../AC_Identity-Rebuild/offline/companion_server
 dart run tool/compile_mission.dart <mission.json> <out.bin>
 ```
 
+## Screenshots
+
+The mission editor: the 3D world in the middle, hierarchy on the left, inspector on the right, mission tabs below.
+
+![Editor overview](docs/screenshots/editor-overview.jpg)
+
+Restricted zone (red) and path stick (blue, dashed) seen from above. The inspector sets a guard to follow the path.
+
+![Zones and paths](docs/screenshots/zones-and-paths.jpg)
+
+Path stick points (numbered) next to the start ring and the target area.
+
+![Path stick](docs/screenshots/path-stick.jpg)
+
+NPC behaviours: patrol, follow, guard, escort, attack and more.
+
+![Behaviours](docs/screenshots/behaviours.jpg)
+
+Objectives and stages: kill, pickpocket or talk to a person, with "Depends on" making stages.
+
+![Objectives](docs/screenshots/objectives.jpg)
+
 ## Quick start
 
 ```
