@@ -1,12 +1,15 @@
 # Handoff
 
 **Phase:** 1 (App shell). All tasks IMPLEMENTED; Gate 1 validation (MF-106) is running or next.
-Gate 0: PASS pending CI (no git remote).
-**Last check:** `npm run check` PASS on macOS, 2026-12-22.
-**Blockers (human):** no git remote, so CI has never run; review contracts and DECISIONS Q-1.
+Gate 0: PASS pending CI. Remote added: github.com/ChinmayaGit/AC_Identity-MissionForge, `main` pushed (2026-12-23).
+CI results not checked yet (`gh` is not logged in on this machine).
+**Last check:** `npm run check` PASS on macOS, 2026-12-22. Release build OK, 2026-12-23.
+**Blockers (human):** check the first CI run on GitHub; review contracts and DECISIONS Q-1.
 
 ## Run the app
-`cd apps/desktop && npm run tauri dev`
+`cd apps/desktop && npm run tauri dev`. Release: `npm run tauri build -- --bundles app` →
+`target/release/bundle/macos/AC_Identity-MissionForge.app`. macOS and Windows setup: README.md "Installation"
+(the Windows steps are untested).
 
 ## AC Identity export
 New AC Identity mission → edit → Export to AC Identity… → upload the .json in the AC Identity Server app (Upload → Upload File).
@@ -25,5 +28,5 @@ the viewport warns about anyone floating, under the ground or inside a wall, wit
 
 ## Next three actions
 1. Finish MF-106 (Gate 1 validation); fix anything it finds.
-2. Human: add a remote + push so CI checks Linux/Windows builds.
+2. Human: open the GitHub Actions tab and check the CI run (Linux/Windows); fix anything that fails.
 3. Phase 2 (3D world editor) starts after the human says go: architect defines the world-viewport interface first.

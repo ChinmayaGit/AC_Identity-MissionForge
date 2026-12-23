@@ -12,3 +12,4 @@
 | 2026-12-22 | uncommitted | PASS (typecheck, 26 vitest, 15 Playwright, 18 cargo tests, clippy), macOS | undo/redo, rotate gizmo, click-to-spawn |
 | 2026-12-22 | uncommitted | PASS (typecheck, 30 vitest, 15 Playwright, 18 cargo tests, clippy), macOS | ground settling (±1.5 m) + height warnings, Fix heights |
 | 2026-12-22 | uncommitted | PASS (typecheck, 31 vitest, 16 Playwright, 18 cargo tests, clippy), macOS | restricted zones + path sticks (followers), export + compiler; not yet run in game |
+| 2026-12-23 | ba1417f | not run | old debug build deleted; clean release build OK (`tauri build --bundles app`, 2m53s), app launches; README install steps; pushed, CI not checked |
