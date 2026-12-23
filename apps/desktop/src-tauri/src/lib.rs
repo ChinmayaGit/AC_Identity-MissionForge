@@ -110,6 +110,8 @@ pub fn run() {
         .setup(|app| {
             #[cfg(target_os = "macos")]
             app.set_menu(mac_menu(app.handle())?)?;
+            #[cfg(not(target_os = "macos"))]
+            let _ = app; // the menu is macOS-only; keeps clippy -D warnings green on Linux/Windows
             Ok(())
         })
         .on_menu_event(|app, e| {
