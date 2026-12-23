@@ -38,6 +38,57 @@ cd apps/desktop && npx tauri build --debug --bundles app   # build target/debug/
 
 Requirements: Node + npm (not bun or pnpm), Rust, Python 3 (for the world extraction).
 
+## Installation
+
+### macOS
+
+1. Install the Xcode command line tools: `xcode-select --install`
+2. Install Rust: `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
+3. Install Node.js (LTS, includes npm) from https://nodejs.org or `brew install node`
+4. Python 3 (only for the world extraction): `brew install python`
+5. Build and run:
+
+```
+npm install
+cd apps/desktop
+npm run tauri dev                         # run in development mode (hot reload)
+npm run tauri build -- --bundles app      # release build
+open ../../target/release/bundle/macos/AC_Identity-MissionForge.app
+```
+
+The first Rust build takes a few minutes. The release build is not code-signed. If macOS blocks it, right-click the app,
+choose Open, then confirm.
+
+### Windows
+
+1. Install the [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the
+   "Desktop development with C++" workload.
+2. WebView2 is built into Windows 10 (version 1803 and later) and Windows 11. On older systems, install the
+   [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/).
+3. Install Rust from https://rustup.rs (the default `x86_64-pc-windows-msvc` toolchain).
+4. Install Node.js (LTS, includes npm) from https://nodejs.org
+5. Python 3 (only for the world extraction) from https://python.org
+6. Build and run (PowerShell):
+
+```
+npm install
+cd apps\desktop
+npm run tauri dev                         # run in development mode
+npm run tauri build -- --bundles nsis     # release installer
+..\..\target\release\missionforge-desktop.exe
+```
+
+The installer goes to `target\release\bundle\nsis\`. `npm run check` uses bash: run it from Git Bash or WSL.
+
+**Game world on Windows:** `extract.sh` works on macOS only. Run the extractor directly instead:
+
+```
+cd tools\ac-world
+python -m venv .venv
+.venv\Scripts\pip install "UnityPy==1.*" "numpy==2.*" "Pillow>=10"
+.venv\Scripts\python -I extract.py <AC Identity Unity cache dir> "$env:APPDATA\dev.missionforge.desktop\worlds"
+```
+
 ### Game world (local only)
 
 The viewport shows the game's own geometry and textures. Extract them once from the game's Unity cache:
